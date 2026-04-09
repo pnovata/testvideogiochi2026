@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gaming Master Quiz</title>
+  <meta name="description" content="Mettiti alla prova con questo quiz sui videogiochi!" />
+  <!-- Google Fonts: Outfit and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <div class="glass-container" id="app">
+    
+    <!-- Schermata Iniziale -->
+    <div id="start-screen" class="screen active">
+      <h1 class="glitch" data-text="GAMING QUIZ">GAMING QUIZ</h1>
+      <p>Dimostra di essere un vero gamer.</p>
+      
+      <div class="input-group">
+        <label for="username">Inserisci il tuo Nickname:</label>
+        <input type="text" id="username" placeholder="Es. SuperMario99" autocomplete="off" />
+      </div>
+      
+      <button id="start-btn" class="cyber-btn">
+        <span class="cyber-btn__inner">
+          <span class="cyber-btn__text">INIZIA IL TEST</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Schermata Quiz -->
+    <div id="quiz-screen" class="screen hidden">
+      <div class="header">
+        <span id="question-progress" class="badge">Domanda 1/5</span>
+        <span id="score-display" class="badge">Punteggio: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      
+      <h2 id="question-text">Testo della domanda...</h2>
+      
+      <div id="answers-container" class="answers-grid">
+        <!-- Le risposte verranno iniettate qui da JS -->
+      </div>
+    </div>
+
+    <!-- Schermata Finale -->
+    <div id="end-screen" class="screen hidden">
+      <h2>Test Completato!</h2>
+      <p id="final-message">Calcolando il tuo punteggio...</p>
+      <div class="score-circle">
+        <span id="final-score">0</span>
+      </div>
+      
+      <div id="loading-overlay" class="loader-container">
+        <div class="spinner"></div>
+        <p>Salvataggio dei risultati in corso...</p>
+      </div>
+
+      <div id="success-message" class="success-alert hidden">
+        ✅ Risultati salvati correttamente!
+      </div>
+      
+      <button id="restart-btn" class="cyber-btn" style="margin-top: 2rem;">
+        <span class="cyber-btn__inner">
+          <span class="cyber-btn__text">RIPROVA</span>
+        </span>
+      </button>
+    </div>
+
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
